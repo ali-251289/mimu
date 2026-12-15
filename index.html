@@ -239,13 +239,13 @@
     .log-item.err { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
     .log-time { color: #64748b; font-size: 11px; white-space: nowrap; }
 
-    /* Halaman Admin & Cetak Rekap */
+    /* Halaman Admin & Cetak Rekap dengan Sidebar */
     .admin-card {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1220px;
       background: #ffffff;
       border-radius: 22px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: 0 20px 50px rgba(15, 118, 110, 0.14);
     }
 
@@ -283,38 +283,95 @@
       margin-bottom: 12px;
     }
 
-    .settings-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      gap: 12px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-bottom: 14px;
+    /* Layout 2 Kolom: Sidebar Pengaturan + Area Rekap */
+    .admin-workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .settings-box .box-title {
-      width: 100%;
+
+    .admin-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .sidebar-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-title {
       font-size: 12px;
       font-weight: 800;
       color: #166534;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 7px;
+    }
+
+    .day-group {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .day-group-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 6px;
+    }
+    .time-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-mini label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .field-mini input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
+    .admin-main {
+      min-width: 0;
     }
 
     .filter-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       padding: 14px;
       border-radius: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       align-items: end;
     }
-    .filter-field { min-width: 130px; }
+    .filter-field { min-width: 120px; }
     .filter-field label { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; }
     .filter-field select, .filter-field input {
       width: 100%;
@@ -326,16 +383,17 @@
       background: #ffffff;
     }
 
-    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-act {
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: none;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
+    .btn-act:hover { filter: brightness(1.04); }
     .btn-gen { background: #16a34a; color: #ffffff; }
     .btn-print { background: #0f172a; color: #ffffff; }
     .btn-sec { background: #e2e8f0; color: #1e293b; }
@@ -344,7 +402,7 @@
     .report-sheet {
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
       background: #ffffff;
     }
 
@@ -368,7 +426,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 12px;
     }
@@ -377,23 +435,46 @@
     table.rekap-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     table.rekap-table th {
       background: #1b5e20;
       color: #ffffff;
-      padding: 9px 8px;
+      padding: 8px 6px;
       border: 1px solid #1b5e20;
       text-align: center;
       font-weight: 700;
     }
     table.rekap-table th.left, table.rekap-table td.left { text-align: left; }
     table.rekap-table td {
-      padding: 8px;
+      padding: 7px 6px;
       border: 1px solid #cbd5e1;
       text-align: center;
     }
     table.rekap-table tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Blok TTD Kepala Madrasah */
+    .ttd-wrap {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .ttd-box {
+      width: 270px;
+      text-align: left;
+      font-size: 12.5px;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .ttd-space {
+      height: 68px;
+    }
+    .ttd-nama {
+      font-weight: 800;
+      text-decoration: underline;
+    }
 
     .footer-pill {
       margin-top: 18px;
@@ -406,6 +487,12 @@
       text-align: center;
     }
 
+    @media (max-width: 900px) {
+      .admin-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 720px) {
       .main-card { grid-template-columns: 1fr; max-width: 460px; }
       .left-panel { padding: 24px 20px; }
@@ -416,10 +503,11 @@
 
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
-      #toast, .main-card, .admin-topbar, .settings-box, .filter-bar, .action-btns, .footer-pill, .no-print {
+      #toast, .main-card, .admin-topbar, .admin-sidebar, .filter-bar, .action-btns, .footer-pill, .no-print {
         display: none !important;
       }
       .admin-card { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      .admin-workspace { display: block !important; }
       .report-sheet { border: none !important; padding: 0 !important; }
       table.rekap-table th { background: #1b5e20 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -444,7 +532,7 @@
       <div class="brand-tag">PALIKASO</div>
       <h1>Sistem Presensi Digital</h1>
       <div class="school-name-left">MI MIFTAHUL ULUM KEBANDINGAN</div>
-      <div class="sub-tag">Palikaso _Presensi-Presisi_</div>
+      <div class="sub-tag">Palikaso <em>Presensi-Presisi</em></div>
       <div class="clock-widget">
         <div id="liveDate" class="clock-date">Memuat tanggal...</div>
         <div id="liveTime" class="clock-time">00:00:00</div>
@@ -506,83 +594,154 @@
     </div>
 
     <div id="adminPanelContent" class="hidden">
-      <!-- PENGATURAN JAM MASUK & PULANG -->
-      <div class="settings-box">
-        <div class="box-title">Pengaturan Batas Jam (Terlambat &amp; Pulang Cepat)</div>
-        <div class="filter-field">
-          <label for="cfgJamMasuk">Batas Jam Masuk</label>
-          <input type="time" id="cfgJamMasuk" value="07:15" />
-        </div>
-        <div class="filter-field">
-          <label for="cfgJamPulang">Batas Jam Pulang Minimal</label>
-          <input type="time" id="cfgJamPulang" value="13:00" />
-        </div>
-        <button type="button" id="btnSaveJam" class="btn-act btn-gen">Simpan Jam</button>
-      </div>
-
-      <!-- FILTER REKAP -->
-      <div class="filter-bar">
-        <div class="filter-field">
-          <label for="filterMode">Jenis Rekap</label>
-          <select id="filterMode">
-            <option value="BULANAN">Rekap Bulanan (Keseluruhan Guru)</option>
-            <option value="PER_GURU">Rekap Per Guru</option>
-          </select>
-        </div>
-
-        <div class="filter-field" id="guruFilterWrap" style="display:none;">
-          <label for="filterGuru">Pilih Guru</label>
-          <select id="filterGuru"></select>
-        </div>
-
-        <div class="filter-field">
-          <label for="filterBulan">Bulan</label>
-          <select id="filterBulan">
-            <option value="1">Januari</option>
-            <option value="2">Februari</option>
-            <option value="3">Maret</option>
-            <option value="4">April</option>
-            <option value="5">Mei</option>
-            <option value="6">Juni</option>
-            <option value="7">Juli</option>
-            <option value="8">Agustus</option>
-            <option value="9">September</option>
-            <option value="10">Oktober</option>
-            <option value="11">November</option>
-            <option value="12">Desember</option>
-          </select>
-        </div>
-
-        <div class="filter-field">
-          <label for="filterTahun">Tahun</label>
-          <input type="number" id="filterTahun" min="2024" max="2035" value="2026" />
-        </div>
-
-        <div class="action-btns">
-          <button type="button" id="btnGenerateRekap" class="btn-act btn-gen">Generate Rekap</button>
-          <button type="button" id="btnPrintRekap" class="btn-act btn-print">Cetak / PDF</button>
-        </div>
-      </div>
-
-      <div id="reportSheet" class="report-sheet">
-        <div class="kop-surat">
-          <img src="./mimu.png" alt="Logo Sekolah" />
-          <div class="kop-text">
-            <div id="kopJudul" class="kop-judul">REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN</div>
-            <div class="kop-sekolah">MI MIFTAHUL ULUM KEBANDINGAN</div>
-            <div class="kop-ta">TAHUN AJARAN 2026/2027</div>
-            <div class="kop-alamat">Jl. Bougenvile Rt 21 RW 05, Desa Kebandingan, Kecamatan Kedungbanteng, Kab. Tegal</div>
+      <div class="admin-workspace">
+        <!-- SIDEBAR PENGATURAN -->
+        <aside class="admin-sidebar">
+          <!-- Pengaturan Kepala Madrasah -->
+          <div class="sidebar-section">
+            <div class="sidebar-title">TTD Kepala Madrasah</div>
+            <div class="field-mini">
+              <label for="cfgKepsekNama">Nama Kepala Madrasah</label>
+              <input type="text" id="cfgKepsekNama" placeholder="Nama lengkap & gelar..." />
+            </div>
+            <div class="field-mini">
+              <label for="cfgKepsekNip">NIP / NUPTK</label>
+              <input type="text" id="cfgKepsekNip" placeholder="Contoh: 19780512..." />
+            </div>
+            <div class="field-mini">
+              <label for="cfgKotaTtd">Tempat / Desa TTD</label>
+              <input type="text" id="cfgKotaTtd" value="Kebandingan" />
+            </div>
+            <button type="button" id="btnSaveKepsek" class="btn-act btn-gen" style="width:100%;">Simpan Data Kepala</button>
           </div>
-        </div>
 
-        <div id="metaRekap" class="meta-rekap">
-          <span id="metaKiri">Bulan : -</span>
-          <span id="metaKanan"></span>
-        </div>
+          <!-- Pengaturan Jam Absensi Per Hari -->
+          <div class="sidebar-section">
+            <div class="sidebar-title">Jadwal Jam Presensi</div>
 
-        <div class="table-wrap">
-          <div id="rekapTableContainer">
-            <p style="text-align:center; color:#64748b; padding:20px;">Klik <strong>Generate Rekap</strong> untuk memuat data.</p>
+            <div class="day-group">
+              <div class="day-group-label">Senin &ndash; Kamis</div>
+              <div class="time-pair">
+                <div class="field-mini">
+                  <label for="cfgSenkamMasuk">Batas Masuk</label>
+                  <input type="time" id="cfgSenkamMasuk" value="07:15" />
+                </div>
+                <div class="field-mini">
+                  <label for="cfgSenkamPulang">Min. Pulang</label>
+                  <input type="time" id="cfgSenkamPulang" value="13:30" />
+                </div>
+              </div>
+            </div>
+
+            <div class="day-group">
+              <div class="day-group-label">Jumat</div>
+              <div class="time-pair">
+                <div class="field-mini">
+                  <label for="cfgJumatMasuk">Batas Masuk</label>
+                  <input type="time" id="cfgJumatMasuk" value="07:15" />
+                </div>
+                <div class="field-mini">
+                  <label for="cfgJumatPulang">Min. Pulang</label>
+                  <input type="time" id="cfgJumatPulang" value="11:00" />
+                </div>
+              </div>
+            </div>
+
+            <div class="day-group">
+              <div class="day-group-label">Sabtu</div>
+              <div class="time-pair">
+                <div class="field-mini">
+                  <label for="cfgSabtuMasuk">Batas Masuk</label>
+                  <input type="time" id="cfgSabtuMasuk" value="07:15" />
+                </div>
+                <div class="field-mini">
+                  <label for="cfgSabtuPulang">Min. Pulang</label>
+                  <input type="time" id="cfgSabtuPulang" value="12:30" />
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="btnSaveJam" class="btn-act btn-gen" style="width:100%;">Simpan Jadwal Jam</button>
+          </div>
+        </aside>
+
+        <!-- AREA UTAMA REKAP & CETAK -->
+        <div class="admin-main">
+          <div class="filter-bar">
+            <div class="filter-field">
+              <label for="filterMode">Jenis Rekap</label>
+              <select id="filterMode">
+                <option value="BULANAN">Rekap Bulanan (Keseluruhan Guru)</option>
+                <option value="PER_GURU">Rekap Per Guru</option>
+              </select>
+            </div>
+
+            <div class="filter-field" id="guruFilterWrap" style="display:none;">
+              <label for="filterGuru">Pilih Guru</label>
+              <select id="filterGuru"></select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterBulan">Bulan</label>
+              <select id="filterBulan">
+                <option value="1">Januari</option>
+                <option value="2">Februari</option>
+                <option value="3">Maret</option>
+                <option value="4">April</option>
+                <option value="5">Mei</option>
+                <option value="6">Juni</option>
+                <option value="7">Juli</option>
+                <option value="8">Agustus</option>
+                <option value="9">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterTahun">Tahun</label>
+              <input type="number" id="filterTahun" min="2024" max="2035" value="2026" />
+            </div>
+
+            <div class="action-btns">
+              <button type="button" id="btnGenerateRekap" class="btn-act btn-gen">Generate Rekap</button>
+              <button type="button" id="btnPrintRekap" class="btn-act btn-print">Cetak / PDF</button>
+            </div>
+          </div>
+
+          <div id="reportSheet" class="report-sheet">
+            <div class="kop-surat">
+              <img src="./mimu.png" alt="Logo Sekolah" />
+              <div class="kop-text">
+                <div id="kopJudul" class="kop-judul">REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN</div>
+                <div class="kop-sekolah">MI MIFTAHUL ULUM KEBANDINGAN</div>
+                <div class="kop-ta">TAHUN AJARAN 2026/2027</div>
+                <div class="kop-alamat">Jl. Bougenvile Rt 21 RW 05, Desa Kebandingan, Kecamatan Kedungbanteng, Kab. Tegal</div>
+              </div>
+            </div>
+
+            <div id="metaRekap" class="meta-rekap">
+              <span id="metaKiri">Bulan : -</span>
+              <span id="metaKanan"></span>
+            </div>
+
+            <div class="table-wrap">
+              <div id="rekapTableContainer">
+                <p style="text-align:center; color:#64748b; padding:20px;">Klik <strong>Generate Rekap</strong> untuk memuat data.</p>
+              </div>
+            </div>
+
+            <!-- TANDA TANGAN KEPALA MADRASAH -->
+            <div class="ttd-wrap">
+              <div class="ttd-box">
+                <div id="ttdTempatTanggal">Kebandingan, -</div>
+                <div>Kepala Madrasah,</div>
+                <div class="ttd-space"></div>
+                <div id="ttdNamaKepsek" class="ttd-nama">....................................</div>
+                <div id="ttdNipKepsek">NIP. -</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -590,11 +749,11 @@
   </div>
 
   <div class="footer-pill">
-    &copy; <span id="footerYear">2026</span> Sistem Presensi Digital | Versi 1.0 | palikaso_presisi
+    &copy; <span id="footerYear">2026</span> Sistem Presensi Digital | Versi 1.1 | palikaso_presisi
   </div>
 
   <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzYuMlhg4iLJPFSkU3oTtZJstA5VbgOupx84_Q7rb_uPR1um-wcWx-3KAHE4S0aP_aU/exec';
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw_R2eD0DUOLk70iZ58WvUyaSV72MKV95CyeHuLZ4voraMf5O71sAoWWSZxJY-dvb2P/exec';
 
     const BULAN_NAMA = [
       '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -608,6 +767,17 @@
     let lastScanned = { id: '', time: 0 };
     let toastTimer = null;
     let adminCodeVerified = '';
+    let latestSettings = {
+      senkamMasuk: '07:15',
+      senkamPulang: '13:30',
+      jumatMasuk: '07:15',
+      jumatPulang: '11:00',
+      sabtuMasuk: '07:15',
+      sabtuPulang: '12:30',
+      kepsekNama: '....................................',
+      kepsekNip: '-',
+      kotaTtd: 'Kebandingan'
+    };
 
     const toastEl = document.getElementById('toast');
     const scannerShell = document.getElementById('scannerShell');
@@ -631,9 +801,22 @@
     const adminPanelContent = document.getElementById('adminPanelContent');
     const adminCodeInput = document.getElementById('adminCodeInput');
     const btnLoginAdmin = document.getElementById('btnLoginAdmin');
-    const cfgJamMasuk = document.getElementById('cfgJamMasuk');
-    const cfgJamPulang = document.getElementById('cfgJamPulang');
+
+    // Sidebar Inputs
+    const cfgKepsekNama = document.getElementById('cfgKepsekNama');
+    const cfgKepsekNip = document.getElementById('cfgKepsekNip');
+    const cfgKotaTtd = document.getElementById('cfgKotaTtd');
+    const btnSaveKepsek = document.getElementById('btnSaveKepsek');
+
+    const cfgSenkamMasuk = document.getElementById('cfgSenkamMasuk');
+    const cfgSenkamPulang = document.getElementById('cfgSenkamPulang');
+    const cfgJumatMasuk = document.getElementById('cfgJumatMasuk');
+    const cfgJumatPulang = document.getElementById('cfgJumatPulang');
+    const cfgSabtuMasuk = document.getElementById('cfgSabtuMasuk');
+    const cfgSabtuPulang = document.getElementById('cfgSabtuPulang');
     const btnSaveJam = document.getElementById('btnSaveJam');
+
+    // Filter & Report
     const filterMode = document.getElementById('filterMode');
     const guruFilterWrap = document.getElementById('guruFilterWrap');
     const filterGuru = document.getElementById('filterGuru');
@@ -641,7 +824,15 @@
     const filterTahun = document.getElementById('filterTahun');
     const btnGenerateRekap = document.getElementById('btnGenerateRekap');
     const btnPrintRekap = document.getElementById('btnPrintRekap');
+    const kopJudul = document.getElementById('kopJudul');
+    const metaKiri = document.getElementById('metaKiri');
+    const metaKanan = document.getElementById('metaKanan');
     const rekapTableContainer = document.getElementById('rekapTableContainer');
+
+    // TTD Elements
+    const ttdTempatTanggal = document.getElementById('ttdTempatTanggal');
+    const ttdNamaKepsek = document.getElementById('ttdNamaKepsek');
+    const ttdNipKepsek = document.getElementById('ttdNipKepsek');
 
     const initNow = new Date();
     filterBulan.value = String(initNow.getMonth() + 1);
@@ -788,7 +979,45 @@
       }
     }
 
-    // --- ADMIN LOGIC ---
+    btnModeMasuk.addEventListener('click', () => openMode('MASUK'));
+    btnModePulang.addEventListener('click', () => openMode('PULANG'));
+    btnBack.addEventListener('click', goBack);
+    btnStart.addEventListener('click', startScanner);
+    btnStop.addEventListener('click', stopScanner);
+
+    // --- ADMIN & SIDEBAR LOGIC ---
+    function applySettingsToUI(s) {
+      if (!s) return;
+      latestSettings = Object.assign({}, latestSettings, s);
+
+      cfgSenkamMasuk.value = latestSettings.senkamMasuk;
+      cfgSenkamPulang.value = latestSettings.senkamPulang;
+      cfgJumatMasuk.value = latestSettings.jumatMasuk;
+      cfgJumatPulang.value = latestSettings.jumatPulang;
+      cfgSabtuMasuk.value = latestSettings.sabtuMasuk;
+      cfgSabtuPulang.value = latestSettings.sabtuPulang;
+
+      cfgKepsekNama.value = latestSettings.kepsekNama === '....................................' ? '' : latestSettings.kepsekNama;
+      cfgKepsekNip.value = latestSettings.kepsekNip === '-' ? '' : latestSettings.kepsekNip;
+      cfgKotaTtd.value = latestSettings.kotaTtd || 'Kebandingan';
+
+      updateSignatureBlock();
+    }
+
+    function updateSignatureBlock() {
+      const bulan = Number(filterBulan.value);
+      const tahun = Number(filterTahun.value);
+      const lastDay = new Date(tahun, bulan, 0).getDate();
+      const namaBulan = BULAN_NAMA[bulan] || '';
+      const kota = (cfgKotaTtd.value || latestSettings.kotaTtd || 'Kebandingan').trim();
+      const nama = (cfgKepsekNama.value || latestSettings.kepsekNama || '....................................').trim();
+      const nip = (cfgKepsekNip.value || latestSettings.kepsekNip || '-').trim();
+
+      ttdTempatTanggal.textContent = `${kota}, ${lastDay} ${namaBulan} ${tahun}`;
+      ttdNamaKepsek.textContent = nama || '....................................';
+      ttdNipKepsek.textContent = nip && nip !== '-' ? `NIP. ${nip}` : 'NIP. -';
+    }
+
     btnOpenAdmin.addEventListener('click', async () => {
       await stopScanner();
       scannerShell.classList.add('hidden');
@@ -802,16 +1031,70 @@
       welcomeView.classList.remove('hidden');
     });
 
+    btnLoginAdmin.addEventListener('click', async () => {
+      const code = adminCodeInput.value.trim();
+      if (!code) {
+        showToast('Masukkan kode akses admin terlebih dahulu', 'warn');
+        return;
+      }
+      btnLoginAdmin.disabled = true;
+      btnLoginAdmin.textContent = 'Memeriksa...';
+      await fetchRekap(code);
+      btnLoginAdmin.disabled = false;
+      btnLoginAdmin.textContent = 'Masuk Panel Admin';
+    });
+
+    adminCodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btnLoginAdmin.click();
+    });
+
     filterMode.addEventListener('change', () => {
       guruFilterWrap.style.display = filterMode.value === 'PER_GURU' ? 'block' : 'none';
       if (adminCodeVerified) fetchRekap();
     });
 
+    btnGenerateRekap.addEventListener('click', () => {
+      if (adminCodeVerified) fetchRekap();
+    });
+
+    btnPrintRekap.addEventListener('click', () => {
+      updateSignatureBlock();
+      window.print();
+    });
+
+    btnSaveKepsek.addEventListener('click', async () => {
+      if (!adminCodeVerified) return;
+      btnSaveKepsek.disabled = true;
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ADMIN',
+            subAction: 'SAVE_KEPSEK',
+            code: adminCodeVerified,
+            kepsekNama: cfgKepsekNama.value,
+            kepsekNip: cfgKepsekNip.value,
+            kotaTtd: cfgKotaTtd.value
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.message || 'Gagal menyimpan data kepala madrasah', 'err');
+          return;
+        }
+        applySettingsToUI(data.settings);
+        showToast(data.message || 'Data Kepala Madrasah tersimpan', 'ok');
+      } catch (err) {
+        showToast('Error menyimpan data kepala: ' + err.message, 'err');
+      } finally {
+        btnSaveKepsek.disabled = false;
+      }
+    });
+
     btnSaveJam.addEventListener('click', async () => {
       if (!adminCodeVerified) return;
-      const jamMasuk = cfgJamMasuk.value;
-      const jamPulang = cfgJamPulang.value;
-
+      btnSaveJam.disabled = true;
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
@@ -820,19 +1103,26 @@
             action: 'ADMIN',
             subAction: 'SAVE_JAM',
             code: adminCodeVerified,
-            jamMasuk,
-            jamPulang
+            senkamMasuk: cfgSenkamMasuk.value,
+            senkamPulang: cfgSenkamPulang.value,
+            jumatMasuk: cfgJumatMasuk.value,
+            jumatPulang: cfgJumatPulang.value,
+            sabtuMasuk: cfgSabtuMasuk.value,
+            sabtuPulang: cfgSabtuPulang.value
           })
         });
         const data = await res.json();
         if (!data.ok) {
-          showToast(data.message || 'Gagal menyimpan jam', 'err');
+          showToast(data.message || 'Gagal menyimpan jadwal jam', 'err');
           return;
         }
-        showToast(data.message || 'Pengaturan jam tersimpan', 'ok');
+        applySettingsToUI(data.settings);
+        showToast(data.message || 'Jadwal jam tersimpan', 'ok');
         await fetchRekap();
       } catch (err) {
-        showToast('Error menyimpan jam: ' + err.message, 'err');
+        showToast('Error menyimpan jadwal jam: ' + err.message, 'err');
+      } finally {
+        btnSaveJam.disabled = false;
       }
     });
 
@@ -870,9 +1160,8 @@
         adminLoginBox.classList.add('hidden');
         adminPanelContent.classList.remove('hidden');
 
-        if (data.jamSettings) {
-          if (data.jamSettings.jamMasuk) cfgJamMasuk.value = data.jamSettings.jamMasuk;
-          if (data.jamSettings.jamPulang) cfgJamPulang.value = data.jamSettings.jamPulang;
+        if (data.settings) {
+          applySettingsToUI(data.settings);
         }
 
         if (Array.isArray(data.guruList) && data.guruList.length > 0) {
@@ -893,24 +1182,33 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function renderReport(data) {
       const namaBulan = BULAN_NAMA[data.bulan] || data.bulan;
-      const jamInfo = data.jamSettings
-        ? `Batas Masuk: ${data.jamSettings.jamMasuk} | Batas Pulang: ${data.jamSettings.jamPulang}`
-        : '';
+      const s = data.settings || latestSettings;
+      const jadwalRingkas = `Sen-Kam: ${s.senkamMasuk}–${s.senkamPulang} | Jum: ${s.jumatMasuk}–${s.jumatPulang} | Sab: ${s.sabtuMasuk}–${s.sabtuPulang}`;
+
+      updateSignatureBlock();
 
       if (data.mode === 'PER_GURU') {
-        document.getElementById('kopJudul').textContent = 'REKAP PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
-        document.getElementById('metaKiri').innerHTML = `Nama : <strong>${data.guru ? data.guru.nama : '-'}</strong>`;
-        document.getElementById('metaKanan').innerHTML = `Bulan : <strong>${namaBulan} ${data.tahun}</strong> <span style="font-weight:500; color:#64748b;">(${jamInfo})</span>`;
+        kopJudul.textContent = 'REKAP PRESENSI INDIVIDUAL GURU DAN TENAGA KEPENDIDIKAN';
+        metaKiri.textContent = `Nama : ${data.guru ? data.guru.nama : '-'} | Bulan : ${namaBulan} ${data.tahun}`;
+        metaKanan.textContent = jadwalRingkas;
 
-        const bodyHtml = (data.rows || []).map(r => `
+        const rowsHtml = (data.rows || []).map(r => `
           <tr>
             <td>${r.no}</td>
-            <td class="left">${r.hariTanggal}</td>
-            <td>${r.datang}</td>
-            <td>${r.pulang}</td>
-            <td>${r.ket}</td>
+            <td class="left">${escapeHtml(r.hariTanggal)}</td>
+            <td>${escapeHtml(r.datang)}</td>
+            <td>${escapeHtml(r.pulang)}</td>
+            <td>${escapeHtml(r.ket)}</td>
           </tr>
         `).join('');
 
@@ -920,73 +1218,60 @@
               <tr>
                 <th style="width:45px;">No</th>
                 <th class="left">Hari, Tanggal</th>
-                <th>Datang</th>
-                <th>Pulang</th>
-                <th>Ket.</th>
+                <th style="width:110px;">Jam Datang</th>
+                <th style="width:110px;">Jam Pulang</th>
+                <th style="width:170px;">Keterangan</th>
               </tr>
             </thead>
-            <tbody>${bodyHtml}</tbody>
+            <tbody>
+              ${rowsHtml || '<tr><td colspan="5">Tidak ada data</td></tr>'}
+            </tbody>
           </table>
         `;
-      } else {
-        document.getElementById('kopJudul').textContent = 'REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
-        document.getElementById('metaKiri').innerHTML = `Bulan : <strong>${namaBulan} ${data.tahun}</strong> <span style="font-weight:500; color:#64748b;">(${jamInfo})</span>`;
-        document.getElementById('metaKanan').innerHTML = `Total Guru : <strong>${(data.rows || []).length}</strong>`;
-
-        const bodyHtml = (data.rows || []).map(r => `
-          <tr>
-            <td>${r.no}</td>
-            <td class="left">${r.nama}</td>
-            <td>${r.hadir}</td>
-            <td>${r.izin}</td>
-            <td>${r.sakit}</td>
-            <td>${r.alfa}</td>
-            <td>${r.dinasLuar}</td>
-            <td>${r.hariEfektif}</td>
-            <td>${r.totalTerlambat}</td>
-            <td>${r.totalPulangCepat}</td>
-          </tr>
-        `).join('');
-
-        rekapTableContainer.innerHTML = `
-          <table class="rekap-table">
-            <thead>
-              <tr>
-                <th style="width:42px;">No</th>
-                <th class="left">Nama Guru</th>
-                <th>Hadir</th>
-                <th>Izin</th>
-                <th>Sakit</th>
-                <th>Alfa</th>
-                <th>Dinas Luar</th>
-                <th>Hari Efektif</th>
-                <th>Total Terlambat</th>
-                <th>Total Pulang Cepat</th>
-              </tr>
-            </thead>
-            <tbody>${bodyHtml}</tbody>
-          </table>
-        `;
-      }
-    }
-
-    btnLoginAdmin.addEventListener('click', async () => {
-      const code = adminCodeInput.value.trim();
-      if (!code) {
-        showToast('Masukkan kode akses terlebih dahulu', 'warn');
         return;
       }
-      await fetchRekap(code);
-    });
 
-    btnGenerateRekap.addEventListener('click', () => fetchRekap());
-    btnPrintRekap.addEventListener('click', () => window.print());
+      kopJudul.textContent = 'REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
+      metaKiri.textContent = `Bulan : ${namaBulan} ${data.tahun}`;
+      metaKanan.textContent = jadwalRingkas;
 
-    btnModeMasuk.addEventListener('click', () => openMode('MASUK'));
-    btnModePulang.addEventListener('click', () => openMode('PULANG'));
-    btnBack.addEventListener('click', goBack);
-    btnStart.addEventListener('click', startScanner);
-    btnStop.addEventListener('click', stopScanner);
+      const rowsHtml = (data.rows || []).map(r => `
+        <tr>
+          <td>${r.no}</td>
+          <td class="left">${escapeHtml(r.nama)}</td>
+          <td>${r.hadir}</td>
+          <td>${r.izin}</td>
+          <td>${r.sakit}</td>
+          <td>${r.alfa}</td>
+          <td>${r.dinasLuar}</td>
+          <td>${r.hariEfektif}</td>
+          <td>${r.totalTerlambat}</td>
+          <td>${r.totalPulangCepat}</td>
+        </tr>
+      `).join('');
+
+      rekapTableContainer.innerHTML = `
+        <table class="rekap-table">
+          <thead>
+            <tr>
+              <th style="width:40px;">No</th>
+              <th class="left">Nama Guru / Tendik</th>
+              <th>Hadir</th>
+              <th>Izin</th>
+              <th>Sakit</th>
+              <th>Alfa</th>
+              <th>Dinas Luar</th>
+              <th>Hari Efektif</th>
+              <th>Terlambat</th>
+              <th>Pulang Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml || '<tr><td colspan="10">Tidak ada data guru</td></tr>'}
+          </tbody>
+        </table>
+      `;
+    }
   </script>
 </body>
 </html>
