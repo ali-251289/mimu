@@ -3,34 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presensi QR Code</title>
+  <title>Presensi QR Code - MI Miftahul Ulum Kebandingan</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 480px;
-      margin: 18px auto;
-      padding: 0 14px 32px;
-      background: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #c6f3ea 0%, #dff7f2 50%, #cdeee8 100%);
       color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
     }
 
     /* Notifikasi toast di bagian atas */
     #toast {
       position: fixed;
-      top: 14px;
+      top: 18px;
       left: 50%;
-      transform: translate(-50%, -140%);
-      width: calc(100% - 28px);
-      max-width: 450px;
-      z-index: 999;
-      padding: 13px 16px;
-      border-radius: 12px;
+      transform: translate(-50%, -150%);
+      width: calc(100% - 32px);
+      max-width: 480px;
+      z-index: 9999;
+      padding: 14px 18px;
+      border-radius: 14px;
       font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
-      transition: transform 0.28s ease, opacity 0.28s ease;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       opacity: 0;
       text-align: center;
     }
@@ -42,164 +53,476 @@
     #toast.warn { background: #ca8a04; color: #ffffff; }
     #toast.err { background: #dc2626; color: #ffffff; }
 
-    .card {
+    /* Container Utama Split Card */
+    .main-card {
+      width: 100%;
+      max-width: 860px;
       background: #ffffff;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 118, 110, 0.14);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      overflow: hidden;
+      min-height: 440px;
+      transition: all 0.3s ease;
     }
-    .header {
+
+    /* Panel Kiri (Branding & Jam) */
+    .left-panel {
+      background: linear-gradient(160deg, #1b966e 0%, #27b186 100%);
+      color: #ffffff;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin-bottom: 14px;
+      position: relative;
     }
-    .header h2 {
-      margin: 0;
-      font-size: 20px;
+
+    .qr-brand-box {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-tag {
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(4px);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .left-panel h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .school-name-left {
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-bottom: 10px;
     }
-    .header p {
-      margin: 4px 0 0;
+
+    .sub-tag {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    .clock-widget {
+      width: 100%;
+      max-width: 240px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .clock-date {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-bottom: 4px;
+    }
+
+    .clock-time {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panel Kanan */
+    .right-panel {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layar Awal (Pilihan Mode) */
+    .welcome-view {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .school-emblem {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #f0fdf4;
+      border: 3px solid #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.15);
+      overflow: hidden;
+    }
+
+    .school-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .school-title-right {
+      font-size: 13px;
+      font-weight: 800;
+      color: #16936c;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .mode-buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-select-mode {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-select-mode:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-select-mode:active {
+      transform: translateY(0);
+    }
+
+    .btn-masuk {
+      background: linear-gradient(90deg, #1b995e 0%, #24b370 100%);
+      box-shadow: 0 8px 20px rgba(27, 153, 94, 0.28);
+    }
+
+    .btn-pulang {
+      background: linear-gradient(90deg, #159985 0%, #22b89b 100%);
+      box-shadow: 0 8px 20px rgba(21, 153, 133, 0.28);
+    }
+
+    /* Layar Scanner */
+    .scanner-view {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scanner-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .scanner-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1b966e;
+      margin-bottom: 4px;
+    }
+
+    .scanner-header.mode-pulang h2 {
+      color: #0d9488;
+    }
+
+    .scanner-header p {
       font-size: 13px;
       color: #64748b;
-    }
-
-    .mode-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .btn-mode {
-      padding: 11px;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      background: #f8fafc;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      color: #334155;
-      transition: all 0.15s ease;
-    }
-    .btn-mode.active-masuk {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #15803d;
-    }
-    .btn-mode.active-pulang {
-      border-color: #2563eb;
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .cam-actions {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .cam-actions button {
-      flex: 1;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      color: #ffffff;
-      background: #0f172a;
-    }
-    .cam-actions button.stop {
-      background: #64748b;
-    }
-    .cam-actions button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     #reader {
       width: 100%;
-      min-height: 260px;
-      border-radius: 12px;
+      min-height: 250px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #0f172a;
+      background: #090d16;
+      border: 2px solid #e2e8f0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     #status {
+      width: 100%;
       margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-align: center;
-      background: #e2e8f0;
-      color: #1e293b;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
     }
-    #status.ok { background: #dcfce7; color: #166534; }
-    #status.warn { background: #fef9c3; color: #854d0e; }
-    #status.err { background: #fee2e2; color: #991b1b; }
+    #status.ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    #status.warn { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+    #status.err { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 
-    .log-box {
+    .scanner-controls {
+      width: 100%;
+      display: flex;
+      gap: 10px;
       margin-top: 14px;
+    }
+
+    .btn-control {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-control:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-control:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-control.primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .btn-control.primary:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    /* Riwayat Scan */
+    .log-box {
+      width: 100%;
+      margin-top: 16px;
       border-top: 1px solid #e2e8f0;
       padding-top: 12px;
     }
+
     .log-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: #64748b;
       margin-bottom: 8px;
     }
+
     .log-list {
       list-style: none;
-      margin: 0;
-      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      max-height: 130px;
+      overflow-y: auto;
     }
+
     .log-item {
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      font-size: 12.5px;
+      padding: 8px 11px;
+      border-radius: 9px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
     .log-item.ok { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
     .log-item.warn { border-color: #fef08a; background: #fefce8; color: #854d0e; }
     .log-item.err { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
-    .log-time { color: #64748b; font-size: 12px; white-space: nowrap; }
+    .log-time { color: #64748b; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* Footer */
+    .footer-pill {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      padding: 8px 20px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
+      text-align: center;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 720px) {
+      .main-card {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+      }
+      .left-panel {
+        padding: 24px 20px;
+      }
+      .left-panel h1 {
+        font-size: 20px;
+      }
+      .clock-widget {
+        padding: 10px 14px;
+      }
+      .clock-time {
+        font-size: 24px;
+      }
+      .right-panel {
+        padding: 26px 20px;
+      }
+    }
   </style>
 </head>
 <body>
   <div id="toast" role="alert" aria-live="polite"></div>
 
-  <div class="card">
-    <div class="header">
-      <h2>Presensi QR Code</h2>
-      <p>Arahkan QR Code ke kamera untuk mencatat kehadiran</p>
+  <div class="main-card">
+    <!-- PANEL KIRI: Branding & Waktu Real-Time -->
+    <div class="left-panel">
+      <div class="qr-brand-box" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <path d="M14 14h3v3h-3z"></path>
+          <path d="M20 14v3h-3"></path>
+          <path d="M14 20h7"></path>
+        </svg>
+      </div>
+      <div class="brand-tag">PALIKASO</div>
+
+      <h1>Sistem Presensi Digital</h1>
+      <div class="school-name-left">MI MIFTAHUL ULUM KEBANDINGAN</div>
+      <div class="sub-tag">Palikaso _Presensi-Presisi_</div>
+
+      <div class="clock-widget">
+        <div id="liveDate" class="clock-date">Memuat tanggal...</div>
+        <div id="liveTime" class="clock-time">00:00:00</div>
+      </div>
     </div>
 
-    <div class="mode-group">
-      <button type="button" id="btnModeMasuk" class="btn-mode active-masuk">MASUK</button>
-      <button type="button" id="btnModePulang" class="btn-mode">PULANG</button>
-    </div>
+    <!-- PANEL KANAN: Halaman Awal & Halaman Scanner -->
+    <div class="right-panel">
+      
+      <!-- 1. TAMPILAN AWAL (PILIH MASUK / PULANG) -->
+      <div id="welcomeView" class="welcome-view">
+        <div class="school-emblem">
+          <!-- Ganti src di bawah dengan URL logo sekolah Anda jika ada -->
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
 
-    <div class="cam-actions">
-      <button type="button" id="btnStart">Buka Kamera</button>
-      <button type="button" id="btnStop" class="stop" disabled>Tutup Kamera</button>
-    </div>
+        <div class="school-title-right">MI MIFTAHUL ULUM KEBANDINGAN</div>
 
-    <div id="reader"></div>
-    <div id="status">Pilih mode (Masuk / Pulang), lalu tekan Buka Kamera.</div>
+        <div class="mode-buttons">
+          <button type="button" id="btnModeMasuk" class="btn-select-mode btn-masuk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            Presensi Masuk
+          </button>
 
-    <div class="log-box">
-      <div class="log-title">Riwayat Scan Terakhir</div>
-      <ul id="logList" class="log-list"></ul>
+          <button type="button" id="btnModePulang" class="btn-select-mode btn-pulang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Presensi Pulang
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. TAMPILAN PEMINDAI KAMERA -->
+      <div id="scannerView" class="scanner-view hidden">
+        <div id="scannerHeader" class="scanner-header">
+          <h2 id="scannerTitle">Presensi Masuk</h2>
+          <p>Silakan pindai kode QR identitas Anda</p>
+        </div>
+
+        <div id="reader"></div>
+        <div id="status">Menyiapkan kamera...</div>
+
+        <div class="scanner-controls">
+          <button type="button" id="btnBack" class="btn-control">
+            &larr; Kembali
+          </button>
+          <button type="button" id="btnStart" class="btn-control primary hidden">
+            Buka Kamera
+          </button>
+          <button type="button" id="btnStop" class="btn-control" disabled>
+            Jeda Kamera
+          </button>
+        </div>
+
+        <div class="log-box">
+          <div class="log-title">Riwayat Scan Terakhir</div>
+          <ul id="logList" class="log-list"></ul>
+        </div>
+      </div>
+
     </div>
+  </div>
+
+  <div class="footer-pill">
+    &copy; <span id="footerYear">2026</span> Sistem Presensi Digital | Versi 1.0 | palikaso_presisi
   </div>
 
   <script>
@@ -214,12 +537,43 @@
     let toastTimer = null;
 
     const toastEl = document.getElementById('toast');
+    const welcomeView = document.getElementById('welcomeView');
+    const scannerView = document.getElementById('scannerView');
+    const scannerHeader = document.getElementById('scannerHeader');
+    const scannerTitle = document.getElementById('scannerTitle');
+
     const btnModeMasuk = document.getElementById('btnModeMasuk');
     const btnModePulang = document.getElementById('btnModePulang');
+    const btnBack = document.getElementById('btnBack');
     const btnStart = document.getElementById('btnStart');
     const btnStop = document.getElementById('btnStop');
     const statusEl = document.getElementById('status');
     const logListEl = document.getElementById('logList');
+
+    // Jam & Tanggal Real-Time
+    function updateClock() {
+      const now = new Date();
+      const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const bulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      const namaHari = hari[now.getDay()];
+      const tgl = now.getDate();
+      const namaBulan = bulan[now.getMonth()];
+      const tahun = now.getFullYear();
+
+      const jam = String(now.getHours()).padStart(2, '0');
+      const menit = String(now.getMinutes()).padStart(2, '0');
+      const detik = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById('liveDate').textContent = `${namaHari}, ${tgl} ${namaBulan} ${tahun}`;
+      document.getElementById('liveTime').textContent = `${jam}:${menit}:${detik}`;
+      document.getElementById('footerYear').textContent = tahun;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
     function showToast(msg, cls = 'ok') {
       toastEl.textContent = msg;
@@ -253,16 +607,6 @@
       addLog(msg, cls);
     }
 
-    function setMode(tipe) {
-      currentTipe = tipe;
-      btnModeMasuk.className = 'btn-mode' + (tipe === 'MASUK' ? ' active-masuk' : '');
-      btnModePulang.className = 'btn-mode' + (tipe === 'PULANG' ? ' active-pulang' : '');
-      setStatus(`Mode aktif: ${tipe}. Arahkan QR ke kamera.`);
-    }
-
-    btnModeMasuk.addEventListener('click', () => setMode('MASUK'));
-    btnModePulang.addEventListener('click', () => setMode('PULANG'));
-
     function beep() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -275,12 +619,35 @@
       } catch (e) {}
     }
 
+    async function openMode(tipe) {
+      currentTipe = tipe;
+      welcomeView.classList.add('hidden');
+      scannerView.classList.remove('hidden');
+
+      if (tipe === 'MASUK') {
+        scannerTitle.textContent = 'Presensi Masuk';
+        scannerHeader.classList.remove('mode-pulang');
+      } else {
+        scannerTitle.textContent = 'Presensi Pulang';
+        scannerHeader.classList.add('mode-pulang');
+      }
+
+      await startScanner();
+    }
+
+    async function goBack() {
+      await stopScanner();
+      scannerView.classList.add('hidden');
+      welcomeView.classList.remove('hidden');
+    }
+
     async function startScanner() {
       if (isScanning) return;
       try {
         if (!html5QrCode) {
           html5QrCode = new Html5Qrcode('reader');
         }
+        btnStart.classList.add('hidden');
         btnStart.disabled = true;
         setStatus('Menyalakan kamera...');
 
@@ -293,9 +660,12 @@
 
         isScanning = true;
         btnStop.disabled = false;
-        setStatus(`Kamera aktif (${currentTipe}). Silakan pindai QR.`);
+        btnStop.classList.remove('hidden');
+        setStatus(`Kamera aktif (${currentTipe}). Arahkan QR ke kamera.`);
       } catch (err) {
+        btnStart.classList.remove('hidden');
         btnStart.disabled = false;
+        btnStop.classList.add('hidden');
         notifyResult('Gagal membuka kamera: ' + (err && err.message ? err.message : err), 'err');
       }
     }
@@ -305,9 +675,11 @@
       try {
         await html5QrCode.stop();
         isScanning = false;
+        btnStart.classList.remove('hidden');
         btnStart.disabled = false;
         btnStop.disabled = true;
-        setStatus('Kamera dimatikan.');
+        btnStop.classList.add('hidden');
+        setStatus('Kamera dijeda.');
       } catch (err) {
         notifyResult('Gagal mematikan kamera: ' + err.message, 'err');
       }
@@ -347,6 +719,9 @@
       }
     }
 
+    btnModeMasuk.addEventListener('click', () => openMode('MASUK'));
+    btnModePulang.addEventListener('click', () => openMode('PULANG'));
+    btnBack.addEventListener('click', goBack);
     btnStart.addEventListener('click', startScanner);
     btnStop.addEventListener('click', stopScanner);
   </script>
