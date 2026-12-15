@@ -27,7 +27,6 @@
       padding: 20px 16px;
     }
 
-    /* Notifikasi toast di bagian atas */
     #toast {
       position: fixed;
       top: 18px;
@@ -45,15 +44,12 @@
       opacity: 0;
       text-align: center;
     }
-    #toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
+    #toast.show { transform: translate(-50%, 0); opacity: 1; }
     #toast.ok { background: #15803d; color: #ffffff; }
     #toast.warn { background: #ca8a04; color: #ffffff; }
     #toast.err { background: #dc2626; color: #ffffff; }
 
-    /* Container Utama Split Card */
+    /* Container Utama Split Card (Scanner) */
     .main-card {
       width: 100%;
       max-width: 860px;
@@ -64,10 +60,8 @@
       grid-template-columns: 320px 1fr;
       overflow: hidden;
       min-height: 440px;
-      transition: all 0.3s ease;
     }
 
-    /* Panel Kiri (Branding & Jam) */
     .left-panel {
       background: linear-gradient(160deg, #1b966e 0%, #27b186 100%);
       color: #ffffff;
@@ -77,7 +71,6 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      position: relative;
     }
 
     .qr-brand-box {
@@ -93,7 +86,6 @@
 
     .brand-tag {
       background: rgba(15, 23, 42, 0.28);
-      backdrop-filter: blur(4px);
       padding: 4px 14px;
       border-radius: 99px;
       font-size: 13px;
@@ -102,28 +94,9 @@
       margin-bottom: 18px;
     }
 
-    .left-panel h1 {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .school-name-left {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      opacity: 0.92;
-      margin-bottom: 10px;
-    }
-
-    .sub-tag {
-      font-size: 12px;
-      font-weight: 500;
-      opacity: 0.85;
-      margin-bottom: 24px;
-    }
+    .left-panel h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .school-name-left { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.92; margin-bottom: 10px; }
+    .sub-tag { font-size: 12px; font-weight: 500; opacity: 0.85; margin-bottom: 24px; }
 
     .clock-widget {
       width: 100%;
@@ -132,24 +105,10 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 16px;
       padding: 14px 16px;
-      backdrop-filter: blur(6px);
     }
+    .clock-date { font-size: 12px; font-weight: 500; opacity: 0.95; margin-bottom: 4px; }
+    .clock-time { font-size: 28px; font-weight: 800; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
 
-    .clock-date {
-      font-size: 12px;
-      font-weight: 500;
-      opacity: 0.95;
-      margin-bottom: 4px;
-    }
-
-    .clock-time {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Panel Kanan */
     .right-panel {
       padding: 36px 32px;
       display: flex;
@@ -159,11 +118,8 @@
       background: #ffffff;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Layar Awal (Pilihan Mode) */
     .welcome-view {
       width: 100%;
       max-width: 340px;
@@ -181,15 +137,7 @@
       justify-content: center;
       margin: 0 auto 14px;
     }
-
-    .school-emblem img {
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
+    .school-emblem img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block; }
 
     .school-title-right {
       font-size: 13px;
@@ -200,12 +148,7 @@
       margin-bottom: 26px;
     }
 
-    .mode-buttons {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .mode-buttons { width: 100%; display: flex; flex-direction: column; gap: 14px; }
 
     .btn-select-mode {
       width: 100%;
@@ -221,57 +164,31 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.15s ease, filter 0.2s ease;
     }
+    .btn-select-mode:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn-masuk { background: linear-gradient(90deg, #1b995e 0%, #24b370 100%); box-shadow: 0 8px 20px rgba(27, 153, 94, 0.28); }
+    .btn-pulang { background: linear-gradient(90deg, #159985 0%, #22b89b 100%); box-shadow: 0 8px 20px rgba(21, 153, 133, 0.28); }
 
-    .btn-select-mode:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
+    .btn-admin-link {
+      margin-top: 18px;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .btn-admin-link:hover { background: #f8fafc; border-color: #94a3b8; }
 
-    .btn-select-mode:active {
-      transform: translateY(0);
-    }
-
-    .btn-masuk {
-      background: linear-gradient(90deg, #1b995e 0%, #24b370 100%);
-      box-shadow: 0 8px 20px rgba(27, 153, 94, 0.28);
-    }
-
-    .btn-pulang {
-      background: linear-gradient(90deg, #159985 0%, #22b89b 100%);
-      box-shadow: 0 8px 20px rgba(21, 153, 133, 0.28);
-    }
-
-    /* Layar Scanner */
-    .scanner-view {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .scanner-header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .scanner-header h2 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #1b966e;
-      margin-bottom: 4px;
-    }
-
-    .scanner-header.mode-pulang h2 {
-      color: #0d9488;
-    }
-
-    .scanner-header p {
-      font-size: 13px;
-      color: #64748b;
-    }
+    .scanner-view { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; }
+    .scanner-header { text-align: center; margin-bottom: 16px; }
+    .scanner-header h2 { font-size: 22px; font-weight: 800; color: #1b966e; margin-bottom: 4px; }
+    .scanner-header.mode-pulang h2 { color: #0d9488; }
+    .scanner-header p { font-size: 13px; color: #64748b; }
 
     #reader {
       width: 100%;
@@ -280,7 +197,6 @@
       overflow: hidden;
       background: #090d16;
       border: 2px solid #e2e8f0;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     #status {
@@ -299,13 +215,7 @@
     #status.warn { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
     #status.err { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 
-    .scanner-controls {
-      width: 100%;
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .scanner-controls { width: 100%; display: flex; gap: 10px; margin-top: 14px; }
     .btn-control {
       flex: 1;
       padding: 11px 14px;
@@ -317,118 +227,209 @@
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #1e293b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
     }
+    .btn-control.primary { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
-    .btn-control:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #94a3b8;
-    }
-
-    .btn-control:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-control.primary {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-
-    .btn-control.primary:hover:not(:disabled) {
-      background: #1e293b;
-    }
-
-    /* Riwayat Scan */
-    .log-box {
-      width: 100%;
-      margin-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 12px;
-    }
-
-    .log-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748b;
-      margin-bottom: 8px;
-    }
-
-    .log-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 130px;
-      overflow-y: auto;
-    }
-
-    .log-item {
-      font-size: 12.5px;
-      padding: 8px 11px;
-      border-radius: 9px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .log-box { width: 100%; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+    .log-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 8px; }
+    .log-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 130px; overflow-y: auto; }
+    .log-item { font-size: 12.5px; padding: 8px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .log-item.ok { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
     .log-item.warn { border-color: #fef08a; background: #fefce8; color: #854d0e; }
     .log-item.err { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
-    .log-time { color: #64748b; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .log-time { color: #64748b; font-size: 11px; white-space: nowrap; }
 
-    /* Footer */
+    /* Halaman Admin & Cetak Rekap */
+    .admin-card {
+      width: 100%;
+      max-width: 1040px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 118, 110, 0.14);
+    }
+
+    .admin-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .admin-topbar h2 { font-size: 20px; font-weight: 800; color: #14532d; }
+    .admin-topbar p { font-size: 12.5px; color: #64748b; }
+
+    .login-box {
+      max-width: 380px;
+      margin: 24px auto;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+    .login-box label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; text-align: left; }
+    .login-box input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .settings-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .settings-box .box-title {
+      width: 100%;
+      font-size: 12px;
+      font-weight: 800;
+      color: #166534;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+    .filter-field { min-width: 130px; }
+    .filter-field label { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+    .filter-field select, .filter-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-act {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gen { background: #16a34a; color: #ffffff; }
+    .btn-print { background: #0f172a; color: #ffffff; }
+    .btn-sec { background: #e2e8f0; color: #1e293b; }
+
+    /* Kop & Tabel Laporan */
+    .report-sheet {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .kop-surat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px double #14532d;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .kop-surat img { width: 68px; height: 68px; object-fit: contain; }
+    .kop-text { flex: 1; text-align: center; }
+    .kop-text .kop-judul { font-size: 14px; font-weight: 800; color: #14532d; text-transform: uppercase; }
+    .kop-text .kop-sekolah { font-size: 18px; font-weight: 800; color: #0f172a; margin: 2px 0; }
+    .kop-text .kop-ta { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .kop-text .kop-alamat { font-size: 11px; color: #64748b; font-style: italic; margin-top: 2px; }
+
+    .meta-rekap {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.rekap-table th {
+      background: #1b5e20;
+      color: #ffffff;
+      padding: 9px 8px;
+      border: 1px solid #1b5e20;
+      text-align: center;
+      font-weight: 700;
+    }
+    table.rekap-table th.left, table.rekap-table td.left { text-align: left; }
+    table.rekap-table td {
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+    table.rekap-table tr:nth-child(even) td { background: #f8fafc; }
+
     .footer-pill {
       margin-top: 18px;
       background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(6px);
       padding: 8px 20px;
       border-radius: 99px;
       font-size: 12px;
       font-weight: 500;
       color: #475569;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
       text-align: center;
     }
 
-    /* Responsif Mobile */
     @media (max-width: 720px) {
-      .main-card {
-        grid-template-columns: 1fr;
-        max-width: 460px;
+      .main-card { grid-template-columns: 1fr; max-width: 460px; }
+      .left-panel { padding: 24px 20px; }
+      .right-panel { padding: 26px 20px; }
+      .admin-card { padding: 16px; }
+      .kop-surat { flex-direction: column; text-align: center; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      #toast, .main-card, .admin-topbar, .settings-box, .filter-bar, .action-btns, .footer-pill, .no-print {
+        display: none !important;
       }
-      .left-panel {
-        padding: 24px 20px;
-      }
-      .left-panel h1 {
-        font-size: 20px;
-      }
-      .clock-widget {
-        padding: 10px 14px;
-      }
-      .clock-time {
-        font-size: 24px;
-      }
-      .right-panel {
-        padding: 26px 20px;
-      }
+      .admin-card { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      .report-sheet { border: none !important; padding: 0 !important; }
+      table.rekap-table th { background: #1b5e20 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <div id="toast" role="alert" aria-live="polite"></div>
 
-  <div class="main-card">
-    <!-- PANEL KIRI: Branding & Waktu Real-Time -->
+  <!-- VIEW SCANNER -->
+  <div id="scannerShell" class="main-card">
     <div class="left-panel">
       <div class="qr-brand-box" aria-hidden="true">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -441,50 +442,30 @@
         </svg>
       </div>
       <div class="brand-tag">PALIKASO</div>
-
       <h1>Sistem Presensi Digital</h1>
       <div class="school-name-left">MI MIFTAHUL ULUM KEBANDINGAN</div>
       <div class="sub-tag">Palikaso _Presensi-Presisi_</div>
-
       <div class="clock-widget">
         <div id="liveDate" class="clock-date">Memuat tanggal...</div>
         <div id="liveTime" class="clock-time">00:00:00</div>
       </div>
     </div>
 
-    <!-- PANEL KANAN: Halaman Awal & Halaman Scanner -->
     <div class="right-panel">
-
-      <!-- 1. TAMPILAN AWAL (PILIH MASUK / PULANG) -->
       <div id="welcomeView" class="welcome-view">
         <div class="school-emblem">
           <img src="./mimu.png" alt="Logo MI Miftahul Ulum Kebandingan" />
         </div>
-
         <div class="school-title-right">MI MIFTAHUL ULUM KEBANDINGAN</div>
 
         <div class="mode-buttons">
-          <button type="button" id="btnModeMasuk" class="btn-select-mode btn-masuk">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-              <polyline points="10 17 15 12 10 7"></polyline>
-              <line x1="15" y1="12" x2="3" y2="12"></line>
-            </svg>
-            Presensi Masuk
-          </button>
-
-          <button type="button" id="btnModePulang" class="btn-select-mode btn-pulang">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-            Presensi Pulang
-          </button>
+          <button type="button" id="btnModeMasuk" class="btn-select-mode btn-masuk">Presensi Masuk</button>
+          <button type="button" id="btnModePulang" class="btn-select-mode btn-pulang">Presensi Pulang</button>
         </div>
+
+        <button type="button" id="btnOpenAdmin" class="btn-admin-link">Halaman Admin &amp; Rekap</button>
       </div>
 
-      <!-- 2. TAMPILAN PEMINDAI KAMERA -->
       <div id="scannerView" class="scanner-view hidden">
         <div id="scannerHeader" class="scanner-header">
           <h2 id="scannerTitle">Presensi Masuk</h2>
@@ -495,15 +476,9 @@
         <div id="status">Menyiapkan kamera...</div>
 
         <div class="scanner-controls">
-          <button type="button" id="btnBack" class="btn-control">
-            &larr; Kembali
-          </button>
-          <button type="button" id="btnStart" class="btn-control primary hidden">
-            Buka Kamera
-          </button>
-          <button type="button" id="btnStop" class="btn-control" disabled>
-            Jeda Kamera
-          </button>
+          <button type="button" id="btnBack" class="btn-control">&larr; Kembali</button>
+          <button type="button" id="btnStart" class="btn-control primary hidden">Buka Kamera</button>
+          <button type="button" id="btnStop" class="btn-control" disabled>Jeda Kamera</button>
         </div>
 
         <div class="log-box">
@@ -511,7 +486,106 @@
           <ul id="logList" class="log-list"></ul>
         </div>
       </div>
+    </div>
+  </div>
 
+  <!-- VIEW ADMIN & REKAP -->
+  <div id="adminShell" class="admin-card hidden">
+    <div class="admin-topbar">
+      <div>
+        <h2>Panel Admin &amp; Cetak Rekap Presensi</h2>
+        <p>MI Miftahul Ulum Kebandingan</p>
+      </div>
+      <button type="button" id="btnExitAdmin" class="btn-act btn-sec">&larr; Kembali ke Scanner</button>
+    </div>
+
+    <div id="adminLoginBox" class="login-box">
+      <label for="adminCodeInput">Masukkan Kode Akses Admin</label>
+      <input type="password" id="adminCodeInput" placeholder="Masukkan kode akses..." />
+      <button type="button" id="btnLoginAdmin" class="btn-act btn-gen" style="width:100%;">Masuk Panel Admin</button>
+    </div>
+
+    <div id="adminPanelContent" class="hidden">
+      <!-- PENGATURAN JAM MASUK & PULANG -->
+      <div class="settings-box">
+        <div class="box-title">Pengaturan Batas Jam (Terlambat &amp; Pulang Cepat)</div>
+        <div class="filter-field">
+          <label for="cfgJamMasuk">Batas Jam Masuk</label>
+          <input type="time" id="cfgJamMasuk" value="07:15" />
+        </div>
+        <div class="filter-field">
+          <label for="cfgJamPulang">Batas Jam Pulang Minimal</label>
+          <input type="time" id="cfgJamPulang" value="13:00" />
+        </div>
+        <button type="button" id="btnSaveJam" class="btn-act btn-gen">Simpan Jam</button>
+      </div>
+
+      <!-- FILTER REKAP -->
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label for="filterMode">Jenis Rekap</label>
+          <select id="filterMode">
+            <option value="BULANAN">Rekap Bulanan (Keseluruhan Guru)</option>
+            <option value="PER_GURU">Rekap Per Guru</option>
+          </select>
+        </div>
+
+        <div class="filter-field" id="guruFilterWrap" style="display:none;">
+          <label for="filterGuru">Pilih Guru</label>
+          <select id="filterGuru"></select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filterBulan">Bulan</label>
+          <select id="filterBulan">
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filterTahun">Tahun</label>
+          <input type="number" id="filterTahun" min="2024" max="2035" value="2026" />
+        </div>
+
+        <div class="action-btns">
+          <button type="button" id="btnGenerateRekap" class="btn-act btn-gen">Generate Rekap</button>
+          <button type="button" id="btnPrintRekap" class="btn-act btn-print">Cetak / PDF</button>
+        </div>
+      </div>
+
+      <div id="reportSheet" class="report-sheet">
+        <div class="kop-surat">
+          <img src="./mimu.png" alt="Logo Sekolah" />
+          <div class="kop-text">
+            <div id="kopJudul" class="kop-judul">REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN</div>
+            <div class="kop-sekolah">MI MIFTAHUL ULUM KEBANDINGAN</div>
+            <div class="kop-ta">TAHUN AJARAN 2026/2027</div>
+            <div class="kop-alamat">Jl. Bougenvile Rt 21 RW 05, Desa Kebandingan, Kecamatan Kedungbanteng, Kab. Tegal</div>
+          </div>
+        </div>
+
+        <div id="metaRekap" class="meta-rekap">
+          <span id="metaKiri">Bulan : -</span>
+          <span id="metaKanan"></span>
+        </div>
+
+        <div class="table-wrap">
+          <div id="rekapTableContainer">
+            <p style="text-align:center; color:#64748b; padding:20px;">Klik <strong>Generate Rekap</strong> untuk memuat data.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -522,14 +596,22 @@
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby6KdOG9IaWWiUoF-PO2BzhSRNeJ6-n4LUiW4GV_W_c07N7jtfyKasmKROeaSo7unK5/exec';
 
+    const BULAN_NAMA = [
+      '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
     let currentTipe = 'MASUK';
     let html5QrCode = null;
     let isScanning = false;
     let isProcessing = false;
     let lastScanned = { id: '', time: 0 };
     let toastTimer = null;
+    let adminCodeVerified = '';
 
     const toastEl = document.getElementById('toast');
+    const scannerShell = document.getElementById('scannerShell');
+    const adminShell = document.getElementById('adminShell');
     const welcomeView = document.getElementById('welcomeView');
     const scannerView = document.getElementById('scannerView');
     const scannerHeader = document.getElementById('scannerHeader');
@@ -543,27 +625,36 @@
     const statusEl = document.getElementById('status');
     const logListEl = document.getElementById('logList');
 
-    // Jam & Tanggal Real-Time
+    const btnOpenAdmin = document.getElementById('btnOpenAdmin');
+    const btnExitAdmin = document.getElementById('btnExitAdmin');
+    const adminLoginBox = document.getElementById('adminLoginBox');
+    const adminPanelContent = document.getElementById('adminPanelContent');
+    const adminCodeInput = document.getElementById('adminCodeInput');
+    const btnLoginAdmin = document.getElementById('btnLoginAdmin');
+    const cfgJamMasuk = document.getElementById('cfgJamMasuk');
+    const cfgJamPulang = document.getElementById('cfgJamPulang');
+    const btnSaveJam = document.getElementById('btnSaveJam');
+    const filterMode = document.getElementById('filterMode');
+    const guruFilterWrap = document.getElementById('guruFilterWrap');
+    const filterGuru = document.getElementById('filterGuru');
+    const filterBulan = document.getElementById('filterBulan');
+    const filterTahun = document.getElementById('filterTahun');
+    const btnGenerateRekap = document.getElementById('btnGenerateRekap');
+    const btnPrintRekap = document.getElementById('btnPrintRekap');
+    const rekapTableContainer = document.getElementById('rekapTableContainer');
+
+    const initNow = new Date();
+    filterBulan.value = String(initNow.getMonth() + 1);
+    filterTahun.value = String(initNow.getFullYear());
+
     function updateClock() {
       const now = new Date();
       const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-      const bulan = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-      ];
-
-      const namaHari = hari[now.getDay()];
-      const tgl = now.getDate();
-      const namaBulan = bulan[now.getMonth()];
-      const tahun = now.getFullYear();
-
-      const jam = String(now.getHours()).padStart(2, '0');
-      const menit = String(now.getMinutes()).padStart(2, '0');
-      const detik = String(now.getSeconds()).padStart(2, '0');
-
-      document.getElementById('liveDate').textContent = `${namaHari}, ${tgl} ${namaBulan} ${tahun}`;
-      document.getElementById('liveTime').textContent = `${jam}:${menit}:${detik}`;
-      document.getElementById('footerYear').textContent = tahun;
+      document.getElementById('liveDate').textContent =
+        `${hari[now.getDay()]}, ${now.getDate()} ${BULAN_NAMA[now.getMonth() + 1]} ${now.getFullYear()}`;
+      document.getElementById('liveTime').textContent =
+        `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      document.getElementById('footerYear').textContent = now.getFullYear();
     }
     updateClock();
     setInterval(updateClock, 1000);
@@ -572,9 +663,7 @@
       toastEl.textContent = msg;
       toastEl.className = 'show ' + cls;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.className = cls;
-      }, 3200);
+      toastTimer = setTimeout(() => { toastEl.className = cls; }, 3200);
     }
 
     function setStatus(msg, cls = '') {
@@ -583,8 +672,7 @@
     }
 
     function addLog(msg, cls = 'ok') {
-      const now = new Date();
-      const jam = now.toTimeString().slice(0, 8);
+      const jam = new Date().toTimeString().slice(0, 8);
       const li = document.createElement('li');
       li.className = 'log-item ' + cls;
       li.innerHTML = `<span>${msg}</span><span class="log-time">${jam}</span>`;
@@ -616,15 +704,8 @@
       currentTipe = tipe;
       welcomeView.classList.add('hidden');
       scannerView.classList.remove('hidden');
-
-      if (tipe === 'MASUK') {
-        scannerTitle.textContent = 'Presensi Masuk';
-        scannerHeader.classList.remove('mode-pulang');
-      } else {
-        scannerTitle.textContent = 'Presensi Pulang';
-        scannerHeader.classList.add('mode-pulang');
-      }
-
+      scannerTitle.textContent = tipe === 'MASUK' ? 'Presensi Masuk' : 'Presensi Pulang';
+      scannerHeader.classList.toggle('mode-pulang', tipe === 'PULANG');
       await startScanner();
     }
 
@@ -637,20 +718,16 @@
     async function startScanner() {
       if (isScanning) return;
       try {
-        if (!html5QrCode) {
-          html5QrCode = new Html5Qrcode('reader');
-        }
+        if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
         btnStart.classList.add('hidden');
         btnStart.disabled = true;
         setStatus('Menyalakan kamera...');
-
         await html5QrCode.start(
           { facingMode: 'environment' },
           { fps: 10, qrbox: { width: 220, height: 220 } },
           onScanSuccess,
           () => {}
         );
-
         isScanning = true;
         btnStop.disabled = false;
         btnStop.classList.remove('hidden');
@@ -683,7 +760,6 @@
       if (!sdata || isProcessing) return;
 
       const now = Date.now();
-      // Cegah scan ganda hanya jika ID-nya sama dalam 3 detik
       if (lastScanned.id === sdata && (now - lastScanned.time) < 3000) return;
 
       isProcessing = true;
@@ -697,7 +773,6 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ sdata: sdata, tipe: currentTipe })
         });
-
         const data = await res.json();
         if (data.ok) {
           notifyResult(data.message, 'ok');
@@ -712,6 +787,200 @@
         setTimeout(() => { isProcessing = false; }, 400);
       }
     }
+
+    // --- ADMIN LOGIC ---
+    btnOpenAdmin.addEventListener('click', async () => {
+      await stopScanner();
+      scannerShell.classList.add('hidden');
+      adminShell.classList.remove('hidden');
+    });
+
+    btnExitAdmin.addEventListener('click', () => {
+      adminShell.classList.add('hidden');
+      scannerShell.classList.remove('hidden');
+      scannerView.classList.add('hidden');
+      welcomeView.classList.remove('hidden');
+    });
+
+    filterMode.addEventListener('change', () => {
+      guruFilterWrap.style.display = filterMode.value === 'PER_GURU' ? 'block' : 'none';
+      if (adminCodeVerified) fetchRekap();
+    });
+
+    btnSaveJam.addEventListener('click', async () => {
+      if (!adminCodeVerified) return;
+      const jamMasuk = cfgJamMasuk.value;
+      const jamPulang = cfgJamPulang.value;
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ADMIN',
+            subAction: 'SAVE_JAM',
+            code: adminCodeVerified,
+            jamMasuk,
+            jamPulang
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.message || 'Gagal menyimpan jam', 'err');
+          return;
+        }
+        showToast(data.message || 'Pengaturan jam tersimpan', 'ok');
+        await fetchRekap();
+      } catch (err) {
+        showToast('Error menyimpan jam: ' + err.message, 'err');
+      }
+    });
+
+    async function fetchRekap(codeOverride = null) {
+      const codeToUse = codeOverride !== null ? codeOverride : adminCodeVerified;
+      const mode = filterMode.value;
+      const bulan = Number(filterBulan.value);
+      const tahun = Number(filterTahun.value);
+      const guruId = filterGuru.value;
+
+      rekapTableContainer.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px;">Memuat data rekap...</p>';
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ADMIN',
+            subAction: 'REKAP',
+            code: codeToUse,
+            mode,
+            bulan,
+            tahun,
+            guruId
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.message || 'Gagal memuat rekap', 'err');
+          rekapTableContainer.innerHTML = `<p style="text-align:center; color:#dc2626; padding:20px;">${data.message || 'Gagal memuat rekap'}</p>`;
+          return false;
+        }
+
+        adminCodeVerified = codeToUse;
+        adminLoginBox.classList.add('hidden');
+        adminPanelContent.classList.remove('hidden');
+
+        if (data.jamSettings) {
+          if (data.jamSettings.jamMasuk) cfgJamMasuk.value = data.jamSettings.jamMasuk;
+          if (data.jamSettings.jamPulang) cfgJamPulang.value = data.jamSettings.jamPulang;
+        }
+
+        if (Array.isArray(data.guruList) && data.guruList.length > 0) {
+          const prevVal = filterGuru.value;
+          filterGuru.innerHTML = data.guruList
+            .map(g => `<option value="${g.id}">${g.nama}</option>`)
+            .join('');
+          if (prevVal) filterGuru.value = prevVal;
+          else if (data.guru && data.guru.id) filterGuru.value = data.guru.id;
+        }
+
+        renderReport(data);
+        return true;
+      } catch (err) {
+        showToast('Error koneksi: ' + err.message, 'err');
+        rekapTableContainer.innerHTML = `<p style="text-align:center; color:#dc2626; padding:20px;">Error koneksi: ${err.message}</p>`;
+        return false;
+      }
+    }
+
+    function renderReport(data) {
+      const namaBulan = BULAN_NAMA[data.bulan] || data.bulan;
+      const jamInfo = data.jamSettings
+        ? `Batas Masuk: ${data.jamSettings.jamMasuk} | Batas Pulang: ${data.jamSettings.jamPulang}`
+        : '';
+
+      if (data.mode === 'PER_GURU') {
+        document.getElementById('kopJudul').textContent = 'REKAP PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
+        document.getElementById('metaKiri').innerHTML = `Nama : <strong>${data.guru ? data.guru.nama : '-'}</strong>`;
+        document.getElementById('metaKanan').innerHTML = `Bulan : <strong>${namaBulan} ${data.tahun}</strong> <span style="font-weight:500; color:#64748b;">(${jamInfo})</span>`;
+
+        const bodyHtml = (data.rows || []).map(r => `
+          <tr>
+            <td>${r.no}</td>
+            <td class="left">${r.hariTanggal}</td>
+            <td>${r.datang}</td>
+            <td>${r.pulang}</td>
+            <td>${r.ket}</td>
+          </tr>
+        `).join('');
+
+        rekapTableContainer.innerHTML = `
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th style="width:45px;">No</th>
+                <th class="left">Hari, Tanggal</th>
+                <th>Datang</th>
+                <th>Pulang</th>
+                <th>Ket.</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        `;
+      } else {
+        document.getElementById('kopJudul').textContent = 'REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
+        document.getElementById('metaKiri').innerHTML = `Bulan : <strong>${namaBulan} ${data.tahun}</strong> <span style="font-weight:500; color:#64748b;">(${jamInfo})</span>`;
+        document.getElementById('metaKanan').innerHTML = `Total Guru : <strong>${(data.rows || []).length}</strong>`;
+
+        const bodyHtml = (data.rows || []).map(r => `
+          <tr>
+            <td>${r.no}</td>
+            <td class="left">${r.nama}</td>
+            <td>${r.hadir}</td>
+            <td>${r.izin}</td>
+            <td>${r.sakit}</td>
+            <td>${r.alfa}</td>
+            <td>${r.dinasLuar}</td>
+            <td>${r.hariEfektif}</td>
+            <td>${r.totalTerlambat}</td>
+            <td>${r.totalPulangCepat}</td>
+          </tr>
+        `).join('');
+
+        rekapTableContainer.innerHTML = `
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th style="width:42px;">No</th>
+                <th class="left">Nama Guru</th>
+                <th>Hadir</th>
+                <th>Izin</th>
+                <th>Sakit</th>
+                <th>Alfa</th>
+                <th>Dinas Luar</th>
+                <th>Hari Efektif</th>
+                <th>Total Terlambat</th>
+                <th>Total Pulang Cepat</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    btnLoginAdmin.addEventListener('click', async () => {
+      const code = adminCodeInput.value.trim();
+      if (!code) {
+        showToast('Masukkan kode akses terlebih dahulu', 'warn');
+        return;
+      }
+      await fetchRekap(code);
+    });
+
+    btnGenerateRekap.addEventListener('click', () => fetchRekap());
+    btnPrintRekap.addEventListener('click', () => window.print());
 
     btnModeMasuk.addEventListener('click', () => openMode('MASUK'));
     btnModePulang.addEventListener('click', () => openMode('PULANG'));
