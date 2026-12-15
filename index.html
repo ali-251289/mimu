@@ -683,7 +683,8 @@
       if (!sdata || isProcessing) return;
 
       const now = Date.now();
-      if (lastScanned.id === sdata && (now - lastScanned.time) < 4000) return;
+      // Cegah scan ganda hanya jika ID-nya sama dalam 3 detik
+      if (lastScanned.id === sdata && (now - lastScanned.time) < 3000) return;
 
       isProcessing = true;
       lastScanned = { id: sdata, time: now };
@@ -708,7 +709,7 @@
       } catch (err) {
         notifyResult('Gagal terhubung ke server: ' + err.message, 'err');
       } finally {
-        setTimeout(() => { isProcessing = false; }, 1500);
+        setTimeout(() => { isProcessing = false; }, 400);
       }
     }
 
