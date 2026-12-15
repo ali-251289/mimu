@@ -362,7 +362,7 @@
 
     .filter-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -371,7 +371,7 @@
       margin-bottom: 16px;
       align-items: end;
     }
-    .filter-field { min-width: 120px; }
+    .filter-field { min-width: 115px; }
     .filter-field label { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; }
     .filter-field select, .filter-field input {
       width: 100%;
@@ -385,7 +385,7 @@
 
     .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-act {
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 10px;
       border: none;
       font-family: inherit;
@@ -395,6 +395,7 @@
     }
     .btn-act:hover { filter: brightness(1.04); }
     .btn-gen { background: #16a34a; color: #ffffff; }
+    .btn-refresh { background: #0284c7; color: #ffffff; }
     .btn-print { background: #0f172a; color: #ffffff; }
     .btn-sec { background: #e2e8f0; color: #1e293b; }
 
@@ -402,74 +403,89 @@
     .report-sheet {
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
       background: #ffffff;
     }
 
     .kop-surat {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       border-bottom: 3px double #14532d;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .kop-surat img { width: 68px; height: 68px; object-fit: contain; }
+    .kop-surat img { width: 62px; height: 62px; object-fit: contain; }
     .kop-text { flex: 1; text-align: center; }
-    .kop-text .kop-judul { font-size: 14px; font-weight: 800; color: #14532d; text-transform: uppercase; }
-    .kop-text .kop-sekolah { font-size: 18px; font-weight: 800; color: #0f172a; margin: 2px 0; }
-    .kop-text .kop-ta { font-size: 12.5px; font-weight: 700; color: #334155; }
-    .kop-text .kop-alamat { font-size: 11px; color: #64748b; font-style: italic; margin-top: 2px; }
+    .kop-text .kop-judul { font-size: 13.5px; font-weight: 800; color: #14532d; text-transform: uppercase; }
+    .kop-text .kop-sekolah { font-size: 17px; font-weight: 800; color: #0f172a; margin: 2px 0; }
+    .kop-text .kop-ta { font-size: 12px; font-weight: 700; color: #334155; }
+    .kop-text .kop-alamat { font-size: 10.5px; color: #64748b; font-style: italic; margin-top: 2px; }
 
     .meta-rekap {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .table-wrap { width: 100%; overflow-x: auto; }
     table.rekap-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11.5px;
     }
     table.rekap-table th {
       background: #1b5e20;
       color: #ffffff;
-      padding: 8px 6px;
+      padding: 7px 6px;
       border: 1px solid #1b5e20;
       text-align: center;
       font-weight: 700;
     }
     table.rekap-table th.left, table.rekap-table td.left { text-align: left; }
     table.rekap-table td {
-      padding: 7px 6px;
+      padding: 6px;
       border: 1px solid #cbd5e1;
       text-align: center;
     }
     table.rekap-table tr:nth-child(even) td { background: #f8fafc; }
 
+    /* Baris Hari Libur (Merge 3 Kolom) */
+    table.rekap-table tr.row-libur td {
+      background: #fef2f2 !important;
+      color: #991b1b;
+    }
+    table.rekap-table td.cell-libur-merged {
+      font-weight: 700;
+      text-align: center;
+      font-style: italic;
+    }
+    table.rekap-table tr.row-minggu td {
+      background: #f1f5f9 !important;
+      color: #64748b;
+    }
+
     /* Blok TTD Kepala Madrasah */
     .ttd-wrap {
-      margin-top: 28px;
+      margin-top: 22px;
       display: flex;
       justify-content: flex-end;
       page-break-inside: avoid;
       break-inside: avoid;
     }
     .ttd-box {
-      width: 270px;
+      width: 260px;
       text-align: left;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #0f172a;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .ttd-space {
-      height: 68px;
+      height: 58px;
     }
     .ttd-nama {
       font-weight: 800;
@@ -501,15 +517,90 @@
       .kop-surat { flex-direction: column; text-align: center; }
     }
 
+    /* PENGATURAN CETAK PDF AGAR MUAT 1 HALAMAN PENUH */
+    @page {
+      size: A4 portrait;
+      margin: 7mm 10mm;
+    }
+
     @media print {
-      body { background: #ffffff !important; padding: 0 !important; }
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        display: block !important;
+      }
       #toast, .main-card, .admin-topbar, .admin-sidebar, .filter-bar, .action-btns, .footer-pill, .no-print {
         display: none !important;
       }
-      .admin-card { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
-      .admin-workspace { display: block !important; }
-      .report-sheet { border: none !important; padding: 0 !important; }
-      table.rekap-table th { background: #1b5e20 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .admin-card {
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .admin-workspace {
+        display: block !important;
+      }
+      .report-sheet {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .kop-surat {
+        padding-bottom: 5px !important;
+        margin-bottom: 6px !important;
+        gap: 10px !important;
+      }
+      .kop-surat img {
+        width: 46px !important;
+        height: 46px !important;
+      }
+      .kop-text .kop-judul { font-size: 11px !important; }
+      .kop-text .kop-sekolah { font-size: 13.5px !important; margin: 1px 0 !important; }
+      .kop-text .kop-ta { font-size: 10px !important; }
+      .kop-text .kop-alamat { font-size: 9px !important; margin-top: 1px !important; }
+      .meta-rekap {
+        font-size: 10px !important;
+        margin-bottom: 5px !important;
+      }
+      table.rekap-table {
+        font-size: 9.2px !important;
+        line-height: 1.15 !important;
+      }
+      table.rekap-table th {
+        padding: 3.5px 4px !important;
+        background: #1b5e20 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.rekap-table td {
+        padding: 2.2px 4px !important;
+      }
+      table.rekap-table tr.row-libur td {
+        background: #fef2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.rekap-table tr.row-minggu td {
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ttd-wrap {
+        margin-top: 10px !important;
+      }
+      .ttd-box {
+        width: 230px !important;
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+      }
+      .ttd-space {
+        height: 36px !important;
+      }
     }
   </style>
 </head>
@@ -597,7 +688,6 @@
       <div class="admin-workspace">
         <!-- SIDEBAR PENGATURAN -->
         <aside class="admin-sidebar">
-          <!-- Pengaturan Kepala Madrasah -->
           <div class="sidebar-section">
             <div class="sidebar-title">TTD Kepala Madrasah</div>
             <div class="field-mini">
@@ -615,7 +705,6 @@
             <button type="button" id="btnSaveKepsek" class="btn-act btn-gen" style="width:100%;">Simpan Data Kepala</button>
           </div>
 
-          <!-- Pengaturan Jam Absensi Per Hari -->
           <div class="sidebar-section">
             <div class="sidebar-title">Jadwal Jam Presensi</div>
 
@@ -706,6 +795,7 @@
 
             <div class="action-btns">
               <button type="button" id="btnGenerateRekap" class="btn-act btn-gen">Generate Rekap</button>
+              <button type="button" id="btnRefreshRekap" class="btn-act btn-refresh" title="Ambil ulang data terbaru dari Spreadsheet">Refresh Data</button>
               <button type="button" id="btnPrintRekap" class="btn-act btn-print">Cetak / PDF</button>
             </div>
           </div>
@@ -749,11 +839,11 @@
   </div>
 
   <div class="footer-pill">
-    &copy; <span id="footerYear">2026</span> Sistem Presensi Digital | Versi 1.1 | palikaso_presisi
+    &copy; <span id="footerYear">2026</span> Sistem Presensi Digital | Versi 1.2 | palikaso_presisi
   </div>
 
   <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx8ehpC47XHVaTUDeDNG6eUEaN2zC7dWkwUHdiVK8v4e2VhDRUNFJPwbJk1F9RJcGs/exec';
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyUoJQdw4L0mOv8y2Y727KelBvv0kMHjTBOPFmsaLq28-USMc9nYIGOasqC8GaAT5O4/exec';
 
     const BULAN_NAMA = [
       '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -767,6 +857,8 @@
     let lastScanned = { id: '', time: 0 };
     let toastTimer = null;
     let adminCodeVerified = '';
+    const clientRekapCache = {}; // Cache instan di browser per "YYYY-M"
+
     let latestSettings = {
       senkamMasuk: '07:15',
       senkamPulang: '13:30',
@@ -823,6 +915,7 @@
     const filterBulan = document.getElementById('filterBulan');
     const filterTahun = document.getElementById('filterTahun');
     const btnGenerateRekap = document.getElementById('btnGenerateRekap');
+    const btnRefreshRekap = document.getElementById('btnRefreshRekap');
     const btnPrintRekap = document.getElementById('btnPrintRekap');
     const kopJudul = document.getElementById('kopJudul');
     const metaKiri = document.getElementById('metaKiri');
@@ -986,6 +1079,12 @@
     btnStop.addEventListener('click', stopScanner);
 
     // --- ADMIN & SIDEBAR LOGIC ---
+    function clearClientCache() {
+      for (const k in clientRekapCache) {
+        delete clientRekapCache[k];
+      }
+    }
+
     function applySettingsToUI(s) {
       if (!s) return;
       latestSettings = Object.assign({}, latestSettings, s);
@@ -1039,7 +1138,7 @@
       }
       btnLoginAdmin.disabled = true;
       btnLoginAdmin.textContent = 'Memeriksa...';
-      await fetchRekap(code);
+      await loadRekap({ codeOverride: code, forceRefresh: false });
       btnLoginAdmin.disabled = false;
       btnLoginAdmin.textContent = 'Masuk Panel Admin';
     });
@@ -1050,11 +1149,22 @@
 
     filterMode.addEventListener('change', () => {
       guruFilterWrap.style.display = filterMode.value === 'PER_GURU' ? 'block' : 'none';
-      if (adminCodeVerified) fetchRekap();
+      if (adminCodeVerified) loadRekap({ forceRefresh: false });
+    });
+
+    filterGuru.addEventListener('change', () => {
+      if (adminCodeVerified) loadRekap({ forceRefresh: false });
     });
 
     btnGenerateRekap.addEventListener('click', () => {
-      if (adminCodeVerified) fetchRekap();
+      if (adminCodeVerified) loadRekap({ forceRefresh: false });
+    });
+
+    btnRefreshRekap.addEventListener('click', () => {
+      if (adminCodeVerified) {
+        clearClientCache();
+        loadRekap({ forceRefresh: true });
+      }
     });
 
     btnPrintRekap.addEventListener('click', () => {
@@ -1117,8 +1227,9 @@
           return;
         }
         applySettingsToUI(data.settings);
+        clearClientCache();
         showToast(data.message || 'Jadwal jam tersimpan', 'ok');
-        await fetchRekap();
+        await loadRekap({ forceRefresh: false });
       } catch (err) {
         showToast('Error menyimpan jadwal jam: ' + err.message, 'err');
       } finally {
@@ -1126,12 +1237,17 @@
       }
     });
 
-    async function fetchRekap(codeOverride = null) {
+    async function loadRekap({ codeOverride = null, forceRefresh = false } = {}) {
       const codeToUse = codeOverride !== null ? codeOverride : adminCodeVerified;
-      const mode = filterMode.value;
       const bulan = Number(filterBulan.value);
       const tahun = Number(filterTahun.value);
-      const guruId = filterGuru.value;
+      const cacheKey = `${tahun}-${bulan}`;
+
+      // Jika sudah ada di cache browser dan tidak diminta refresh, tampilkan instan!
+      if (!forceRefresh && clientRekapCache[cacheKey]) {
+        renderReportFromBundle(clientRekapCache[cacheKey]);
+        return true;
+      }
 
       rekapTableContainer.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px;">Memuat data rekap...</p>';
 
@@ -1143,10 +1259,9 @@
             action: 'ADMIN',
             subAction: 'REKAP',
             code: codeToUse,
-            mode,
             bulan,
             tahun,
-            guruId
+            forceRefresh
           })
         });
         const data = await res.json();
@@ -1167,13 +1282,15 @@
         if (Array.isArray(data.guruList) && data.guruList.length > 0) {
           const prevVal = filterGuru.value;
           filterGuru.innerHTML = data.guruList
-            .map(g => `<option value="${g.id}">${g.nama}</option>`)
+            .map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.nama)}</option>`)
             .join('');
-          if (prevVal) filterGuru.value = prevVal;
-          else if (data.guru && data.guru.id) filterGuru.value = data.guru.id;
+          if (prevVal && data.guruList.some(g => g.id === prevVal)) {
+            filterGuru.value = prevVal;
+          }
         }
 
-        renderReport(data);
+        clientRekapCache[cacheKey] = data;
+        renderReportFromBundle(data);
         return true;
       } catch (err) {
         showToast('Error koneksi: ' + err.message, 'err');
@@ -1190,37 +1307,54 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderReport(data) {
-      const namaBulan = BULAN_NAMA[data.bulan] || data.bulan;
-      const s = data.settings || latestSettings;
+    function renderReportFromBundle(bundle) {
+      const mode = filterMode.value;
+      const namaBulan = BULAN_NAMA[bundle.bulan] || bundle.bulan;
+      const s = bundle.settings || latestSettings;
       const jadwalRingkas = `Sen-Kam: ${s.senkamMasuk}–${s.senkamPulang} | Jum: ${s.jumatMasuk}–${s.jumatPulang} | Sab: ${s.sabtuMasuk}–${s.sabtuPulang}`;
 
       updateSignatureBlock();
 
-      if (data.mode === 'PER_GURU') {
+      if (mode === 'PER_GURU') {
+        const selectedGuruId = filterGuru.value || (bundle.guruList[0] ? bundle.guruList[0].id : '');
+        const guruObj = (bundle.guruList || []).find(g => g.id === selectedGuruId) || { nama: '-' };
+        const rows = (bundle.perGuruMap && bundle.perGuruMap[selectedGuruId]) || [];
+
         kopJudul.textContent = 'REKAP PRESENSI INDIVIDUAL GURU DAN TENAGA KEPENDIDIKAN';
-        metaKiri.textContent = `Nama : ${data.guru ? data.guru.nama : '-'} | Bulan : ${namaBulan} ${data.tahun}`;
+        metaKiri.textContent = `Nama : ${guruObj.nama} | Bulan : ${namaBulan} ${bundle.tahun}`;
         metaKanan.textContent = jadwalRingkas;
 
-        const rowsHtml = (data.rows || []).map(r => `
-          <tr>
-            <td>${r.no}</td>
-            <td class="left">${escapeHtml(r.hariTanggal)}</td>
-            <td>${escapeHtml(r.datang)}</td>
-            <td>${escapeHtml(r.pulang)}</td>
-            <td>${escapeHtml(r.ket)}</td>
-          </tr>
-        `).join('');
+        const rowsHtml = rows.map(r => {
+          if (r.isHolidayMerged) {
+            return `
+              <tr class="row-libur">
+                <td>${r.no}</td>
+                <td class="left">${escapeHtml(r.hariTanggal)}</td>
+                <td colspan="3" class="cell-libur-merged">${escapeHtml(r.holidayText)}</td>
+              </tr>
+            `;
+          }
+          const isMinggu = r.ket === 'Minggu';
+          return `
+            <tr class="${isMinggu ? 'row-minggu' : ''}">
+              <td>${r.no}</td>
+              <td class="left">${escapeHtml(r.hariTanggal)}</td>
+              <td>${escapeHtml(r.datang)}</td>
+              <td>${escapeHtml(r.pulang)}</td>
+              <td>${escapeHtml(r.ket)}</td>
+            </tr>
+          `;
+        }).join('');
 
         rekapTableContainer.innerHTML = `
           <table class="rekap-table">
             <thead>
               <tr>
-                <th style="width:45px;">No</th>
+                <th style="width:38px;">No</th>
                 <th class="left">Hari, Tanggal</th>
-                <th style="width:110px;">Jam Datang</th>
-                <th style="width:110px;">Jam Pulang</th>
-                <th style="width:170px;">Keterangan</th>
+                <th style="width:95px;">Jam Datang</th>
+                <th style="width:95px;">Jam Pulang</th>
+                <th style="width:165px;">Keterangan</th>
               </tr>
             </thead>
             <tbody>
@@ -1232,10 +1366,10 @@
       }
 
       kopJudul.textContent = 'REKAP BULANAN PRESENSI GURU DAN TENAGA KEPENDIDIKAN';
-      metaKiri.textContent = `Bulan : ${namaBulan} ${data.tahun}`;
+      metaKiri.textContent = `Bulan : ${namaBulan} ${bundle.tahun}`;
       metaKanan.textContent = jadwalRingkas;
 
-      const rowsHtml = (data.rows || []).map(r => `
+      const rowsHtml = (bundle.bulananRows || []).map(r => `
         <tr>
           <td>${r.no}</td>
           <td class="left">${escapeHtml(r.nama)}</td>
@@ -1254,7 +1388,7 @@
         <table class="rekap-table">
           <thead>
             <tr>
-              <th style="width:40px;">No</th>
+              <th style="width:36px;">No</th>
               <th class="left">Nama Guru / Tendik</th>
               <th>Hadir</th>
               <th>Izin</th>
