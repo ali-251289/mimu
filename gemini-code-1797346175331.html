@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presensi QR Code</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 460px;
+      margin: 20px auto;
+      padding: 0 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; text-align: center; }
+    .mode-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-mode {
+      padding: 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .btn-mode.active-masuk {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .btn-mode.active-pulang {
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .cam-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cam-actions button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: #0f172a;
+    }
+    .cam-actions button.stop { background: #64748b; }
+    .cam-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #reader {
+      width: 100%;
+      min-height: 260px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    #status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .ok { background: #dcfce7 !important; color: #166534 !important; }
+    .warn { background: #fef9c3 !important; color: #854d0e !important; }
+    .err { background: #fee2e2 !important; color: #991b1b !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Presensi QR Code</h2>
+
+    <div class="mode-group">
+      <button type="button" id="btnModeMasuk" class="btn-mode active-masuk">MASUK</button>
+      <button type="button" id="btnModePulang" class="btn-mode">PULANG</button>
+    </div>
+
+    <div class="cam-actions">
+      <button type="button" id="btnStart">Buka Kamera</button>
+      <button type="button" id="btnStop" class="stop" disabled>Tutup Kamera</button>
+    </div>
+
+    <div id="reader"></div>
+    <div id="status">Pilih mode (Masuk / Pulang), lalu tekan Buka Kamera.</div>
+  </div>
+
+  <script>
+    // GANTI dengan URL Web App Google Apps Script (/exec) Anda
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID_ANDA/exec';
+
+    let currentTipe = 'MASUK';
+    let html5QrCode = null;
+    let isScanning = false;
+    let isProcessing = false;
+    let lastScanned = { id: '', time: 0 };
+
+    const btnModeMasuk = document.getElementById('btnModeMasuk');
+    const btnModePulang = document.getElementById('btnModePulang');
+    const btnStart = document.getElementById('btnStart');
+    const btnStop = document.getElementById('btnStop');
+    const statusEl = document.getElementById('status');
+
+    function setStatus(msg, cls = '') {
+      statusEl.textContent = msg;
+      statusEl.className = cls;
+    }
+
+    function setMode(tipe) {
+      currentTipe = tipe;
+      btnModeMasuk.className = 'btn-mode' + (tipe === 'MASUK' ? ' active-masuk' : '');
+      btnModePulang.className = 'btn-mode' + (tipe === 'PULANG' ? ' active-pulang' : '');
+      setStatus(`Mode aktif: ${tipe}. Arahkan QR ke kamera.`);
+    }
+
+    btnModeMasuk.addEventListener('click', () => setMode('MASUK'));
+    btnModePulang.addEventListener('click', () => setMode('PULANG'));
+
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 120);
+      } catch (e) {}
+    }
+
+    async function startScanner() {
+      if (isScanning) return;
+      try {
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode('reader');
+        }
+        btnStart.disabled = true;
+        setStatus('Menyalakan kamera...');
+
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          onScanSuccess,
+          () => {}
+        );
+
+        isScanning = true;
+        btnStop.disabled = false;
+        setStatus(`Kamera aktif (${currentTipe}). Silakan pindai QR.`);
+      } catch (err) {
+        btnStart.disabled = false;
+        setStatus('Gagal membuka kamera: ' + (err && err.message ? err.message : err), 'err');
+      }
+    }
+
+    async function stopScanner() {
+      if (!html5QrCode || !isScanning) return;
+      try {
+        await html5QrCode.stop();
+        isScanning = false;
+        btnStart.disabled = false;
+        btnStop.disabled = true;
+        setStatus('Kamera dimatikan.');
+      } catch (err) {
+        setStatus('Gagal mematikan kamera: ' + err.message, 'err');
+      }
+    }
+
+    async function onScanSuccess(decodedText) {
+      const sdata = String(decodedText || '').trim();
+      if (!sdata || isProcessing) return;
+
+      // Cegah pengiriman ulang QR yang sama dalam 4 detik
+      const now = Date.now();
+      if (lastScanned.id === sdata && (now - lastScanned.time) < 4000) return;
+
+      isProcessing = true;
+      lastScanned = { id: sdata, time: now };
+      beep();
+      setStatus(`Memproses ${currentTipe} untuk ID: ${sdata}...`);
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ sdata: sdata, tipe: currentTipe })
+        });
+
+        const data = await res.json();
+        if (data.ok) {
+          setStatus(data.message, 'ok');
+        } else {
+          // Misalnya: "Sudah absen masuk hari ini" atau "ID tidak ditemukan"
+          const isWarn = /sudah|belum/i.test(data.message || '');
+          setStatus(data.message || 'Gagal memproses presensi', isWarn ? 'warn' : 'err');
+        }
+      } catch (err) {
+        setStatus('Gagal terhubung ke server: ' + err.message, 'err');
+      } finally {
+        setTimeout(() => { isProcessing = false; }, 1500);
+      }
+    }
+
+    btnStart.addEventListener('click', startScanner);
+    btnStop.addEventListener('click', stopScanner);
+  </script>
+</body>
+</html>
